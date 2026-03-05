@@ -67,7 +67,7 @@ function AdminAlbums() {
 
   const managedIds = new Set(managedData?.albums?.map((a: { googleAlbumId: string }) => a.googleAlbumId) || []);
   const googleAlbums = googleAlbumsData?.albums || [];
-  const isNotConnected = !loadingGoogle && googleAlbumsData === undefined;
+  const isGooglePhotosNotConnected = !loadingGoogle && googleAlbumsData === undefined;
 
   return (
     <div>
@@ -79,7 +79,7 @@ function AdminAlbums() {
         </div>
       )}
 
-      {isNotConnected && (
+      {isGooglePhotosNotConnected && (
         <div className="border-2 border-yellow-700 bg-yellow-950/50 p-4 mb-6">
           <p className="font-mono text-yellow-400 text-sm">
             ⚠ Google Photos not connected. Go to SETTINGS to connect.

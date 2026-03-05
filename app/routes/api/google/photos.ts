@@ -31,7 +31,8 @@ async function getAccessToken(): Promise<string | null> {
         .onConflictDoUpdate({ target: settings.key, set: { value: String(credentials.expiry_date || '') } });
       
       return credentials.access_token || null;
-    } catch {
+    } catch (err) {
+      console.warn('[google-photos] Token refresh failed, using existing token:', err instanceof Error ? err.message : err);
       return accessToken;
     }
   }

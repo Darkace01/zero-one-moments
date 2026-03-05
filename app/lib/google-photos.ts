@@ -1,6 +1,9 @@
 import { google } from 'googleapis';
 
 export function createOAuth2Client() {
+  if (!process.env.GOOGLE_REDIRECT_URI) {
+    console.warn('[google-photos] GOOGLE_REDIRECT_URI is not set. Falling back to http://localhost:3000/api/google/callback');
+  }
   return new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,

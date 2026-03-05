@@ -6,6 +6,9 @@ const dbPath = process.env.DATABASE_URL || join(process.cwd(), 'local.db');
 
 const authSecret = process.env.BETTER_AUTH_SECRET;
 if (!authSecret) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[auth] BETTER_AUTH_SECRET must be set in production. Set the BETTER_AUTH_SECRET environment variable.');
+  }
   console.warn('[auth] BETTER_AUTH_SECRET is not set. Using insecure fallback — set this in production.');
 }
 
