@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #2d1b00;
+    --color-secondary: #8b6914;
+    --color-accent: #c9973a;
+    --color-bg: #fdf6e3;
+    --color-text: #2d1b00;
+    --color-muted: #a89060;
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+  }
+}
+
+body {
+  background-color: #fdf6e3;
+  color: #2d1b00;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.font-retro {
+  font-family: 'Courier New', Courier, monospace;
+}
