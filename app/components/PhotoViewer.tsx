@@ -1,6 +1,6 @@
-import { useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useGesture } from '@use-gesture/react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef } from 'react';
 import type { GooglePhoto } from '../lib/google-photos';
 
 interface PhotoViewerProps {
@@ -65,6 +65,7 @@ export function PhotoViewer({ photos, currentIndex, onClose, onNavigate }: Photo
         {...(bind() as Record<string, unknown>)}
       >
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-4 right-4 z-10 text-amber-100 bg-amber-900/80 border-2 border-amber-600 px-3 py-1 font-mono text-sm hover:bg-amber-800 transition-colors"
         >
@@ -77,6 +78,7 @@ export function PhotoViewer({ photos, currentIndex, onClose, onNavigate }: Photo
 
         {currentIndex > 0 && (
           <button
+            type="button"
             onClick={goPrev}
             className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-amber-100 bg-amber-900/80 border-2 border-amber-600 px-3 py-2 font-mono text-lg hover:bg-amber-800 transition-colors"
           >
@@ -86,6 +88,7 @@ export function PhotoViewer({ photos, currentIndex, onClose, onNavigate }: Photo
 
         {currentIndex < photos.length - 1 && (
           <button
+            type="button"
             onClick={goNext}
             className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-amber-100 bg-amber-900/80 border-2 border-amber-600 px-3 py-2 font-mono text-lg hover:bg-amber-800 transition-colors"
           >

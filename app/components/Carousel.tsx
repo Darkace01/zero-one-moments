@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import type { EmblaOptionsType } from 'embla-carousel';
+import useEmblaCarousel from 'embla-carousel-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface FeaturedPhoto {
   id: string;
@@ -45,7 +45,7 @@ export function Carousel({ photos, transition = 'slide', autoplayInterval = 5000
   useEffect(() => {
     autoplayRef.current = setTimeout(advance, autoplayInterval);
     return () => clearTimeout(autoplayRef.current);
-  }, [advance, autoplayInterval, currentIndex]);
+  }, [advance, autoplayInterval]);
 
   if (photos.length === 0) {
     return (
@@ -141,12 +141,14 @@ function CarouselControls({
   return (
     <>
       <button
+        type="button"
         onClick={onPrev}
         className="absolute left-3 top-1/2 -translate-y-1/2 bg-amber-900/80 border-2 border-amber-600 text-amber-100 px-3 py-2 font-mono hover:bg-amber-800 transition-colors z-10"
       >
         ◄
       </button>
       <button
+        type="button"
         onClick={onNext}
         className="absolute right-3 top-1/2 -translate-y-1/2 bg-amber-900/80 border-2 border-amber-600 text-amber-100 px-3 py-2 font-mono hover:bg-amber-800 transition-colors z-10"
       >
@@ -155,7 +157,9 @@ function CarouselControls({
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
         {Array.from({ length: total }).map((_, i) => (
           <button
+            // biome-ignore lint/suspicious/noArrayIndexKey: dot indicators have no natural id
             key={i}
+            type="button"
             onClick={() => onDot(i)}
             className={`w-3 h-3 border-2 border-amber-600 transition-colors ${
               i === current ? 'bg-amber-400' : 'bg-amber-900/50'

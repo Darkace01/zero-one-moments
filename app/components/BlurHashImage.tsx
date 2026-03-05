@@ -21,14 +21,13 @@ export function BlurHashImage({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div
-      className={`relative overflow-hidden cursor-pointer ${className}`}
+    <button
+      type="button"
+      className={`relative overflow-hidden cursor-pointer w-full text-left ${className}`}
       style={{ aspectRatio: `${width}/${height}` }}
       onClick={onClick}
     >
-      {!loaded && (
-        <div className="absolute inset-0 bg-amber-100 animate-pulse" />
-      )}
+      {!loaded && <div className="absolute inset-0 bg-amber-100 animate-pulse" />}
       <img
         src={`${src}=w${width}-h${height}-c`}
         alt={alt}
@@ -36,6 +35,6 @@ export function BlurHashImage({
         onLoad={() => setLoaded(true)}
         loading="lazy"
       />
-    </div>
+    </button>
   );
 }

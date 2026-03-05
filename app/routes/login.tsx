@@ -39,8 +39,11 @@ function LoginPage() {
         <div className="border-4 border-amber-700 bg-amber-900 shadow-[8px_8px_0px_#78350f] p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="font-mono text-xs text-amber-400 block mb-1">EMAIL</label>
+              <label htmlFor="email" className="font-mono text-xs text-amber-400 block mb-1">
+                EMAIL
+              </label>
               <input
+                id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -49,8 +52,11 @@ function LoginPage() {
               />
             </div>
             <div>
-              <label className="font-mono text-xs text-amber-400 block mb-1">PASSWORD</label>
+              <label htmlFor="password" className="font-mono text-xs text-amber-400 block mb-1">
+                PASSWORD
+              </label>
               <input
+                id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

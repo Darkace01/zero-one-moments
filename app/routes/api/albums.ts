@@ -1,7 +1,7 @@
 import { createServerFileRoute } from '@tanstack/start/server';
+import { nanoid } from 'nanoid';
 import { db } from '../../lib/db';
 import { albums } from '../../lib/schema';
-import { nanoid } from 'nanoid';
 
 export const ServerRoute = createServerFileRoute('/api/albums').methods({
   GET: async () => {
@@ -9,7 +9,11 @@ export const ServerRoute = createServerFileRoute('/api/albums').methods({
     return Response.json({ albums: rows });
   },
   POST: async ({ request }) => {
-    const body = await request.json() as { googleAlbumId: string; title: string; description?: string };
+    const body = (await request.json()) as {
+      googleAlbumId: string;
+      title: string;
+      description?: string;
+    };
     const id = nanoid();
     await db.insert(albums).values({
       id,

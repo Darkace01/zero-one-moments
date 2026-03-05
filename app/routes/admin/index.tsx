@@ -1,5 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/admin/')({
   component: AdminDashboard,
@@ -30,7 +30,7 @@ function AdminDashboard() {
   return (
     <div>
       <h1 className="font-mono text-2xl text-amber-300 mb-8 tracking-wider">DASHBOARD</h1>
-      
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
         <StatCard label="ACTIVE ALBUMS" value={albumCount} />
         <StatCard label="FEATURED PHOTOS" value={featuredCount} />
@@ -49,7 +49,15 @@ function AdminDashboard() {
   );
 }
 
-function StatCard({ label, value, isText = false }: { label: string; value: number | string; isText?: boolean }) {
+function StatCard({
+  label,
+  value,
+  isText = false,
+}: {
+  label: string;
+  value: number | string;
+  isText?: boolean;
+}) {
   return (
     <div className="border-2 border-amber-700 p-4 bg-amber-900/50">
       <div className="font-mono text-xs text-amber-500 mb-2">{label}</div>

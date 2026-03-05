@@ -1,6 +1,6 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export const Route = createFileRoute('/admin/settings')({
   component: AdminSettings,
@@ -62,7 +62,10 @@ function AdminSettings() {
         </p>
         <div className="flex gap-3">
           <button
-            onClick={() => { window.location.href = '/api/google/auth'; }}
+            type="button"
+            onClick={() => {
+              window.location.href = '/api/google/auth';
+            }}
             className="font-mono text-sm border-2 border-amber-600 px-4 py-2 hover:bg-amber-800 transition-colors"
           >
             CONNECT GOOGLE PHOTOS
@@ -77,11 +80,12 @@ function AdminSettings() {
         <h2 className="font-mono text-sm text-amber-400 mb-4">CAROUSEL SETTINGS</h2>
         <div className="space-y-4">
           <div>
-            <label className="font-mono text-xs text-amber-500 block mb-2">TRANSITION EFFECT</label>
+            <p className="font-mono text-xs text-amber-500 mb-2">TRANSITION EFFECT</p>
             <div className="flex gap-3">
               {(['slide', 'fade', 'zoom'] as const).map((t) => (
                 <button
                   key={t}
+                  type="button"
                   onClick={() => setCarouselTransition(t)}
                   className={`font-mono text-xs border-2 px-4 py-2 uppercase transition-colors ${
                     carouselTransition === t
@@ -95,8 +99,14 @@ function AdminSettings() {
             </div>
           </div>
           <div>
-            <label className="font-mono text-xs text-amber-500 block mb-2">AUTOPLAY INTERVAL (ms)</label>
+            <label
+              htmlFor="autoplay-interval"
+              className="font-mono text-xs text-amber-500 block mb-2"
+            >
+              AUTOPLAY INTERVAL (ms)
+            </label>
             <input
+              id="autoplay-interval"
               type="number"
               value={autoplayInterval}
               onChange={(e) => setAutoplayInterval(e.target.value)}
@@ -107,6 +117,7 @@ function AdminSettings() {
             />
           </div>
           <button
+            type="button"
             onClick={() => saveMutation.mutate()}
             disabled={saveMutation.isPending}
             className="font-mono text-sm border-2 border-amber-600 bg-amber-700 text-amber-100 px-6 py-2 hover:bg-amber-600 transition-colors disabled:opacity-50"

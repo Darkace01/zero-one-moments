@@ -1,7 +1,7 @@
 import { createServerFileRoute } from '@tanstack/start/server';
+import { eq } from 'drizzle-orm';
 import { db } from '../../lib/db';
 import { featuredPhotos } from '../../lib/schema';
-import { eq } from 'drizzle-orm';
 
 export const ServerRoute = createServerFileRoute('/api/featured/$id').methods({
   DELETE: async ({ params }) => {

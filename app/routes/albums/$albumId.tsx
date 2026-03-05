@@ -1,5 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
+import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Layout } from '../../components/Layout';
 import { MasonryGrid } from '../../components/MasonryGrid';
@@ -41,6 +41,7 @@ function AlbumPage() {
           {[1, 2, 3, 4, 5].map((n) => (
             <button
               key={n}
+              type="button"
               onClick={() => setColumns(n)}
               className={`w-8 h-8 border-2 transition-colors ${
                 columns === n
@@ -56,15 +57,22 @@ function AlbumPage() {
 
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="aspect-square bg-amber-100 animate-pulse border-2 border-amber-200" />
+          {['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11'].map((id) => (
+            <div
+              key={id}
+              className="aspect-square bg-amber-100 animate-pulse border-2 border-amber-200"
+            />
           ))}
         </div>
       ) : photos.length > 0 ? (
-        <MasonryGrid photos={photos} columns={columns} onPhotoClick={(photo) => {
-          const idx = photos.findIndex((p) => p.id === photo.id);
-          setViewerIndex(idx);
-        }} />
+        <MasonryGrid
+          photos={photos}
+          columns={columns}
+          onPhotoClick={(photo) => {
+            const idx = photos.findIndex((p) => p.id === photo.id);
+            setViewerIndex(idx);
+          }}
+        />
       ) : (
         <div className="text-center py-24 font-mono">
           <div className="text-6xl mb-4">◈</div>
@@ -73,7 +81,12 @@ function AlbumPage() {
       )}
 
       {viewerIndex !== null && (
-        <PhotoViewer photos={photos} currentIndex={viewerIndex} onClose={() => setViewerIndex(null)} onNavigate={setViewerIndex} />
+        <PhotoViewer
+          photos={photos}
+          currentIndex={viewerIndex}
+          onClose={() => setViewerIndex(null)}
+          onNavigate={setViewerIndex}
+        />
       )}
     </Layout>
   );

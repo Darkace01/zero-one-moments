@@ -2,10 +2,14 @@
   "name": "zero-one-moments",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.30.3",
   "scripts": {
     "dev": "vinxi dev",
     "build": "vinxi build",
-    "start": "vinxi start"
+    "start": "vinxi start",
+    "lint": "biome lint --write .",
+    "format": "biome format --write .",
+    "check": "biome check --write ."
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
@@ -29,6 +33,7 @@
     "vinxi": "^0.5.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.4.5",
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",

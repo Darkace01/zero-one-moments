@@ -8,17 +8,17 @@
     --color-bg: #fdf6e3;
     --color-text: #2d1b00;
     --color-muted: #a89060;
-    --font-mono: 'Courier New', Courier, monospace;
-    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-mono: "Courier New", Courier, monospace;
+    --font-serif: "Georgia", "Times New Roman", serif;
   }
 }
 
 body {
   background-color: #fdf6e3;
   color: #2d1b00;
-  font-family: 'Georgia', 'Times New Roman', serif;
+  font-family: "Georgia", "Times New Roman", serif;
 }
 
 .font-retro {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, monospace;
 }

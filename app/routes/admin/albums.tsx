@@ -1,5 +1,5 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 export const Route = createFileRoute('/admin/albums')({
@@ -10,7 +10,11 @@ function AdminAlbums() {
   const queryClient = useQueryClient();
   const [message, setMessage] = useState('');
 
-  const { data: googleAlbumsData, isLoading: loadingGoogle, refetch: refetchGoogle } = useQuery({
+  const {
+    data: googleAlbumsData,
+    isLoading: loadingGoogle,
+    refetch: refetchGoogle,
+  } = useQuery({
     queryKey: ['google-albums'],
     queryFn: async () => {
       const res = await fetch('/api/google/photos?action=albums');
@@ -65,7 +69,9 @@ function AdminAlbums() {
     },
   });
 
-  const managedIds = new Set(managedData?.albums?.map((a: { googleAlbumId: string }) => a.googleAlbumId) || []);
+  const managedIds = new Set(
+    managedData?.albums?.map((a: { googleAlbumId: string }) => a.googleAlbumId) || [],
+  );
   const googleAlbums = googleAlbumsData?.albums || [];
   const isGooglePhotosNotConnected = !loadingGoogle && googleAlbumsData === undefined;
 
@@ -91,7 +97,11 @@ function AdminAlbums() {
         <div>
           <h2 className="font-mono text-sm text-amber-500 mb-4 border-b border-amber-800 pb-2">
             GOOGLE PHOTOS ALBUMS
-            <button onClick={() => refetchGoogle()} className="ml-3 text-amber-600 hover:text-amber-400 text-xs">
+            <button
+              type="button"
+              onClick={() => refetchGoogle()}
+              className="ml-3 text-amber-600 hover:text-amber-400 text-xs"
+            >
               [REFRESH]
             </button>
           </h2>
@@ -99,32 +109,51 @@ function AdminAlbums() {
             <p className="font-mono text-amber-600 text-sm">Loading...</p>
           ) : (
             <div className="space-y-2 max-h-96 overflow-y-auto">
-              {googleAlbums.map((album: { id: string; title: string; coverPhotoBaseUrl?: string; mediaItemsCount?: string }) => (
-                <div key={album.id} className="flex items-center justify-between border border-amber-800 p-3 bg-amber-900/30 hover:bg-amber-900/50 transition-colors">
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    {album.coverPhotoBaseUrl && (
-                      <img src={`${album.coverPhotoBaseUrl}=w50-h50-c`} alt="" className="w-10 h-10 object-cover flex-none border border-amber-700" />
-                    )}
-                    <div className="min-w-0">
-                      <p className="font-mono text-sm text-amber-200 truncate">{album.title}</p>
-                      {album.mediaItemsCount && (
-                        <p className="font-mono text-xs text-amber-600">{album.mediaItemsCount} items</p>
+              {googleAlbums.map(
+                (album: {
+                  id: string;
+                  title: string;
+                  coverPhotoBaseUrl?: string;
+                  mediaItemsCount?: string;
+                }) => (
+                  <div
+                    key={album.id}
+                    className="flex items-center justify-between border border-amber-800 p-3 bg-amber-900/30 hover:bg-amber-900/50 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      {album.coverPhotoBaseUrl && (
+                        <img
+                          src={`${album.coverPhotoBaseUrl}=w50-h50-c`}
+                          alt=""
+                          className="w-10 h-10 object-cover flex-none border border-amber-700"
+                        />
                       )}
+                      <div className="min-w-0">
+                        <p className="font-mono text-sm text-amber-200 truncate">{album.title}</p>
+                        {album.mediaItemsCount && (
+                          <p className="font-mono text-xs text-amber-600">
+                            {album.mediaItemsCount} items
+                          </p>
+                        )}
+                      </div>
                     </div>
+                    {managedIds.has(album.id) ? (
+                      <span className="font-mono text-xs text-green-400 ml-2 flex-none">
+                        ✓ ADDED
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => addAlbum.mutate(album)}
+                        disabled={addAlbum.isPending}
+                        className="ml-2 flex-none font-mono text-xs border border-amber-600 px-2 py-1 hover:bg-amber-800 transition-colors disabled:opacity-50"
+                      >
+                        ADD
+                      </button>
+                    )}
                   </div>
-                  {managedIds.has(album.id) ? (
-                    <span className="font-mono text-xs text-green-400 ml-2 flex-none">✓ ADDED</span>
-                  ) : (
-                    <button
-                      onClick={() => addAlbum.mutate(album)}
-                      disabled={addAlbum.isPending}
-                      className="ml-2 flex-none font-mono text-xs border border-amber-600 px-2 py-1 hover:bg-amber-800 transition-colors disabled:opacity-50"
-                    >
-                      ADD
-                    </button>
-                  )}
-                </div>
-              ))}
+                ),
+              )}
               {googleAlbums.length === 0 && !loadingGoogle && (
                 <p className="font-mono text-amber-600 text-sm">No albums found</p>
               )}
@@ -133,22 +162,30 @@ function AdminAlbums() {
         </div>
 
         <div>
-          <h2 className="font-mono text-sm text-amber-500 mb-4 border-b border-amber-800 pb-2">MANAGED ALBUMS</h2>
+          <h2 className="font-mono text-sm text-amber-500 mb-4 border-b border-amber-800 pb-2">
+            MANAGED ALBUMS
+          </h2>
           {loadingManaged ? (
             <p className="font-mono text-amber-600 text-sm">Loading...</p>
           ) : (
             <div className="space-y-2 max-h-96 overflow-y-auto">
-              {managedData?.albums?.map((album: { id: string; title: string; isVisible: boolean }) => (
-                <div key={album.id} className="flex items-center justify-between border border-amber-800 p-3 bg-amber-900/30">
-                  <span className="font-mono text-sm text-amber-200">{album.title}</span>
-                  <button
-                    onClick={() => removeAlbum.mutate(album.id)}
-                    className="font-mono text-xs border border-red-800 text-red-400 px-2 py-1 hover:bg-red-900 transition-colors"
+              {managedData?.albums?.map(
+                (album: { id: string; title: string; isVisible: boolean }) => (
+                  <div
+                    key={album.id}
+                    className="flex items-center justify-between border border-amber-800 p-3 bg-amber-900/30"
                   >
-                    REMOVE
-                  </button>
-                </div>
-              ))}
+                    <span className="font-mono text-sm text-amber-200">{album.title}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeAlbum.mutate(album.id)}
+                      className="font-mono text-xs border border-red-800 text-red-400 px-2 py-1 hover:bg-red-900 transition-colors"
+                    >
+                      REMOVE
+                    </button>
+                  </div>
+                ),
+              )}
               {(!managedData?.albums || managedData.albums.length === 0) && (
                 <p className="font-mono text-amber-600 text-sm">No albums managed yet</p>
               )}

@@ -2,21 +2,21 @@ import { google } from 'googleapis';
 
 export function createOAuth2Client() {
   if (!process.env.GOOGLE_REDIRECT_URI) {
-    console.warn('[google-photos] GOOGLE_REDIRECT_URI is not set. Falling back to http://localhost:3000/api/google/callback');
+    console.warn(
+      '[google-photos] GOOGLE_REDIRECT_URI is not set. Falling back to http://localhost:3000/api/google/callback',
+    );
   }
   return new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/api/google/callback'
+    process.env.GOOGLE_REDIRECT_URI || 'http://localhost:3000/api/google/callback',
   );
 }
 
 export function getAuthUrl(oauth2Client: ReturnType<typeof createOAuth2Client>) {
   return oauth2Client.generateAuthUrl({
     access_type: 'offline',
-    scope: [
-      'https://www.googleapis.com/auth/photoslibrary.readonly',
-    ],
+    scope: ['https://www.googleapis.com/auth/photoslibrary.readonly'],
     prompt: 'consent',
   });
 }
@@ -49,19 +49,16 @@ export interface GooglePhoto {
 }
 
 export async function listAlbums(accessToken: string): Promise<GoogleAlbum[]> {
-  const response = await fetch(
-    'https://photoslibrary.googleapis.com/v1/albums?pageSize=50',
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    }
-  );
-  
+  const response = await fetch('https://photoslibrary.googleapis.com/v1/albums?pageSize=50', {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
   if (!response.ok) {
     throw new Error(`Failed to fetch albums: ${response.statusText}`);
   }
-  
+
   const data = await response.json();
   return data.albums || [];
 }
@@ -69,7 +66,7 @@ export async function listAlbums(accessToken: string): Promise<GoogleAlbum[]> {
 export async function listPhotosInAlbum(
   accessToken: string,
   albumId: string,
-  pageToken?: string
+  pageToken?: string,
 ): Promise<{ photos: GooglePhoto[]; nextPageToken?: string }> {
   const body: Record<string, unknown> = {
     albumId,
@@ -77,17 +74,14 @@ export async function listPhotosInAlbum(
   };
   if (pageToken) body.pageToken = pageToken;
 
-  const response = await fetch(
-    'https://photoslibrary.googleapis.com/v1/mediaItems:search',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(body),
-    }
-  );
+  const response = await fetch('https://photoslibrary.googleapis.com/v1/mediaItems:search', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
 
   if (!response.ok) {
     throw new Error(`Failed to fetch photos: ${response.statusText}`);
@@ -102,7 +96,7 @@ export async function listPhotosInAlbum(
 
 export async function listAllPhotos(
   accessToken: string,
-  pageToken?: string
+  pageToken?: string,
 ): Promise<{ photos: GooglePhoto[]; nextPageToken?: string }> {
   const url = new URL('https://photoslibrary.googleapis.com/v1/mediaItems');
   url.searchParams.set('pageSize', '100');

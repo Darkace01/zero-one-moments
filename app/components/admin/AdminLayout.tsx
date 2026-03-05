@@ -17,10 +17,14 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             ◈ ADMIN CONSOLE ◈
           </span>
           <div className="flex items-center gap-3">
-            <Link to="/" className="font-mono text-sm text-amber-400 hover:text-amber-200 border border-amber-700 px-2 py-1">
+            <Link
+              to="/"
+              className="font-mono text-sm text-amber-400 hover:text-amber-200 border border-amber-700 px-2 py-1"
+            >
               ← GALLERY
             </Link>
             <button
+              type="button"
               onClick={handleSignOut}
               className="font-mono text-sm border-2 border-amber-700 px-3 py-1 hover:bg-amber-800 transition-colors"
             >

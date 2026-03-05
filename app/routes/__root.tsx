@@ -1,7 +1,7 @@
-import { createRootRoute, Outlet, ScrollRestoration, HeadContent } from '@tanstack/react-router';
-import { TanStackRouterDevtools } from '@tanstack/router-devtools';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { createRootRoute, HeadContent, Outlet, ScrollRestoration } from '@tanstack/react-router';
+import { TanStackRouterDevtools } from '@tanstack/router-devtools';
 import '../styles/app.css';
 
 const queryClient = new QueryClient({
@@ -19,11 +19,12 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'Zero One Moments — Retro Photo Gallery' },
-      { name: 'description', content: 'A beautiful retro-themed photo gallery powered by Google Photos' },
+      {
+        name: 'description',
+        content: 'A beautiful retro-themed photo gallery powered by Google Photos',
+      },
     ],
-    links: [
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-    ],
+    links: [{ rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
   }),
   component: RootComponent,
 });

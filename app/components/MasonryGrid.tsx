@@ -1,6 +1,6 @@
 import Masonry from 'react-masonry-css';
-import { PhotoCard } from './PhotoCard';
 import type { GooglePhoto } from '../lib/google-photos';
+import { PhotoCard } from './PhotoCard';
 
 interface MasonryGridProps {
   photos: GooglePhoto[];
