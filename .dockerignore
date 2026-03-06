@@ -1,0 +1,27 @@
+# Source control
+.git
+.gitignore
+
+# Development artefacts
+node_modules
+.output
+.vinxi
+.vscode
+*.local
+
+# Environment files (never bake secrets into the image)
+.env
+.env.*
+!.env.example
+
+# Local database files
+local.db
+*.db
+data/
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Docs
+README.md
