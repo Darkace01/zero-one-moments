@@ -1,6 +1,7 @@
 import { createServerFileRoute } from '@tanstack/start/server';
 import { eq } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
+import { getAdminSession, unauthorizedResponse } from '../../lib/auth-server';
 import { db } from '../../lib/db';
 import { featuredPhotos, settings } from '../../lib/schema';
 
@@ -22,6 +23,9 @@ export const ServerRoute = createServerFileRoute('/api/featured').methods({
     });
   },
   POST: async ({ request }) => {
+    const session = await getAdminSession(request);
+    if (!session) return unauthorizedResponse();
+
     const body = (await request.json()) as {
       googlePhotoId: string;
       baseUrl: string;

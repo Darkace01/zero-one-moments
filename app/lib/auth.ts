@@ -1,8 +1,6 @@
-import { join } from 'node:path';
 import { betterAuth } from 'better-auth';
 import Database from 'better-sqlite3';
-
-const dbPath = process.env.DATABASE_URL || join(process.cwd(), 'local.db');
+import { dbPath } from './db-path';
 
 const authSecret = process.env.BETTER_AUTH_SECRET;
 if (!authSecret) {

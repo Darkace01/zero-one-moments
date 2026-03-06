@@ -13,6 +13,8 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+# Vinxi-generated timestamp config shims
+app.config.timestamp_*.js
 
 # SQLite databases
 *.db

@@ -16,6 +16,7 @@ const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // Resolve database path – default to <project-root>/data/local.db
+// (same default as app/lib/db-path.ts and app/lib/auth.ts)
 const dbPath = resolve(
   process.env.DATABASE_URL ?? join(__dirname, '..', 'data', 'local.db'),
 );

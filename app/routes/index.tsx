@@ -36,6 +36,7 @@ function HomePage() {
   const photos: GooglePhoto[] = photosData?.photos || [];
   const featuredPhotos = featuredData?.photos || [];
   const carouselTransition = featuredData?.settings?.carouselTransition || 'slide';
+  const autoplayInterval = featuredData?.settings?.autoplayInterval ?? 5000;
 
   return (
     <Layout>
@@ -51,7 +52,7 @@ function HomePage() {
           <Carousel
             photos={featuredPhotos}
             transition={carouselTransition}
-            autoplayInterval={5000}
+            autoplayInterval={autoplayInterval}
           />
         </section>
       )}

@@ -46,7 +46,7 @@ function AlbumsPage() {
                 id: string;
                 googleAlbumId: string;
                 title: string;
-                coverPhoto?: { baseUrl: string };
+                coverPhotoBaseUrl?: string | null;
               },
               i: number,
             ) => (
@@ -62,10 +62,10 @@ function AlbumsPage() {
                   className="block group"
                 >
                   <div className="border-2 border-amber-800 shadow-[4px_4px_0px_#92400e] hover:shadow-[2px_2px_0px_#92400e] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200">
-                    {album.coverPhoto?.baseUrl ? (
+                    {album.coverPhotoBaseUrl ? (
                       <div className="aspect-square overflow-hidden">
                         <img
-                          src={`${album.coverPhoto.baseUrl}=w400-h400-c`}
+                          src={`${album.coverPhotoBaseUrl}=w400-h400-c`}
                           alt={album.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"

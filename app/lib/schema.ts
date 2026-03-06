@@ -6,6 +6,7 @@ export const albums = sqliteTable('albums', {
   googleAlbumId: text('google_album_id').notNull(),
   title: text('title').notNull(),
   description: text('description'),
+  coverPhotoBaseUrl: text('cover_photo_base_url'),
   isVisible: integer('is_visible', { mode: 'boolean' }).default(true),
   displayOrder: integer('display_order').default(0),
   createdAt: text('created_at').default(sql`CURRENT_TIMESTAMP`),

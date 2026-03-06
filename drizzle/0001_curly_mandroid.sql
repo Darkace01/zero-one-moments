@@ -1,0 +1,1 @@
+ALTER TABLE `albums` ADD `cover_photo_base_url` text;

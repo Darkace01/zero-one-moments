@@ -8,6 +8,13 @@
       "when": 1772708664278,
       "tag": "0000_demonic_sunset_bain",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1772816203193,
+      "tag": "0001_curly_mandroid",
+      "breakpoints": true
     }
   ]
 }

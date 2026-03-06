@@ -28,6 +28,7 @@ export function Carousel({ photos, transition = 'slide', autoplayInterval = 5000
   const [emblaRef, emblaApi] = useEmblaCarousel(options);
 
   const advance = useCallback(() => {
+    if (photos.length === 0) return;
     if (transition === 'slide' && emblaApi) {
       emblaApi.scrollNext();
     } else {
@@ -43,9 +44,10 @@ export function Carousel({ photos, transition = 'slide', autoplayInterval = 5000
   }, [emblaApi]);
 
   useEffect(() => {
+    if (photos.length === 0) return;
     autoplayRef.current = setTimeout(advance, autoplayInterval);
     return () => clearTimeout(autoplayRef.current);
-  }, [advance, autoplayInterval]);
+  }, [advance, autoplayInterval, photos.length]);
 
   if (photos.length === 0) {
     return (

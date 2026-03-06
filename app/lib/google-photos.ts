@@ -13,11 +13,12 @@ export function createOAuth2Client() {
   );
 }
 
-export function getAuthUrl(oauth2Client: ReturnType<typeof createOAuth2Client>) {
+export function getAuthUrl(oauth2Client: ReturnType<typeof createOAuth2Client>, state: string) {
   return oauth2Client.generateAuthUrl({
     access_type: 'offline',
     scope: ['https://www.googleapis.com/auth/photoslibrary.readonly'],
     prompt: 'consent',
+    state,
   });
 }
 
