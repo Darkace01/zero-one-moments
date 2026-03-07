@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { createRootRoute, HeadContent, Outlet, ScrollRestoration } from '@tanstack/react-router';
-import { TanStackRouterDevtools } from '@tanstack/router-devtools';
-import '../styles/app.css';
+import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
+import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
+import { Toaster } from 'sonner';
+import appCss from '../styles/app.css?url';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,23 +25,33 @@ export const Route = createRootRoute({
         content: 'A beautiful retro-themed photo gallery powered by Google Photos',
       },
     ],
-    links: [{ rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    links: [
+      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+      { rel: 'stylesheet', href: appCss },
+    ],
   }),
   component: RootComponent,
 });
 
 function RootComponent() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <HeadContent />
-      <ScrollRestoration />
-      <Outlet />
-      {import.meta.env.DEV && (
-        <>
-          <TanStackRouterDevtools />
-          <ReactQueryDevtools />
-        </>
-      )}
-    </QueryClientProvider>
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <QueryClientProvider client={queryClient}>
+          <Toaster position="top-right" richColors />
+          <Outlet />
+          <Scripts />
+          {import.meta.env.DEV && (
+            <>
+              <TanStackRouterDevtools />
+              <ReactQueryDevtools />
+            </>
+          )}
+        </QueryClientProvider>
+      </body>
+    </html>
   );
 }

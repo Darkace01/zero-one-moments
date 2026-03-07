@@ -1,4 +1,4 @@
-import { createServerFileRoute } from '@tanstack/start/server';
+import { createServerFileRoute } from '@tanstack/react-start/server';
 import { eq } from 'drizzle-orm';
 import { db } from '../../../lib/db';
 import {

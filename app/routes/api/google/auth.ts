@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { createServerFileRoute } from '@tanstack/start/server';
+import { createServerFileRoute } from '@tanstack/react-start/server';
 import { getAdminSession, unauthorizedResponse } from '../../../lib/auth-server';
 import { db } from '../../../lib/db';
 import { createOAuth2Client, getAuthUrl } from '../../../lib/google-photos';

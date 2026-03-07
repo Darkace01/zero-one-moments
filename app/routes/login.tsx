@@ -1,6 +1,17 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate, Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { toast } from 'sonner';
 import { authClient } from '../lib/auth-client';
+
+const loginSchema = z.object({
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(1, 'Password is required'),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
@@ -8,23 +19,33 @@ export const Route = createFileRoute('/login')({
 
 function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+  });
 
-    const result = await authClient.signIn.email({ email, password });
+  const onSubmit = async (data: LoginFormValues) => {
+    setLoading(true);
+
+    const result = await authClient.signIn.email({
+      email: data.email,
+      password: data.password,
+    });
 
     if (result.error) {
-      setError(result.error.message || 'Invalid credentials');
+      toast.error(result.error.message || 'Invalid credentials');
       setLoading(false);
     } else {
-      navigate({ to: '/admin' });
+      toast.success('Login successful! Redirecting...');
+      // Small delay to let the toast be seen
+      setTimeout(() => {
+        navigate({ to: '/admin' });
+      }, 1500);
     }
   };
 
@@ -37,7 +58,7 @@ function LoginPage() {
         </div>
 
         <div className="border-4 border-amber-700 bg-amber-900 shadow-[8px_8px_0px_#78350f] p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
               <label htmlFor="email" className="font-mono text-xs text-amber-400 block mb-1">
                 EMAIL
@@ -45,11 +66,16 @@ function LoginPage() {
               <input
                 id="email"
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-amber-950 border-2 border-amber-700 text-amber-100 font-mono px-3 py-2 focus:outline-none focus:border-amber-400"
-                required
+                {...register('email')}
+                className={`w-full bg-amber-950 border-2 ${
+                  errors.email ? 'border-red-500' : 'border-amber-700'
+                } text-amber-100 font-mono px-3 py-2 focus:outline-none focus:border-amber-400`}
               />
+              {errors.email && (
+                <p className="text-red-400 font-mono text-[10px] mt-1 uppercase">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
             <div>
               <label htmlFor="password" className="font-mono text-xs text-amber-400 block mb-1">
@@ -58,18 +84,17 @@ function LoginPage() {
               <input
                 id="password"
                 type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-amber-950 border-2 border-amber-700 text-amber-100 font-mono px-3 py-2 focus:outline-none focus:border-amber-400"
-                required
+                {...register('password')}
+                className={`w-full bg-amber-950 border-2 ${
+                  errors.password ? 'border-red-500' : 'border-amber-700'
+                } text-amber-100 font-mono px-3 py-2 focus:outline-none focus:border-amber-400`}
               />
+              {errors.password && (
+                <p className="text-red-400 font-mono text-[10px] mt-1 uppercase">
+                  {errors.password.message}
+                </p>
+              )}
             </div>
-
-            {error && (
-              <p className="font-mono text-xs text-red-400 border border-red-800 px-3 py-2 bg-red-950">
-                ERROR: {error}
-              </p>
-            )}
 
             <button
               type="submit"
@@ -78,6 +103,15 @@ function LoginPage() {
             >
               {loading ? 'AUTHENTICATING...' : 'ENTER CONSOLE'}
             </button>
+
+            <div className="text-center pt-2">
+              <Link
+                to="/signup"
+                className="font-mono text-xs text-amber-500 hover:text-amber-300 underline"
+              >
+                NEED AN ACCOUNT? SIGNUP
+              </Link>
+            </div>
           </form>
         </div>
       </div>

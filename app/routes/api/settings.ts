@@ -1,4 +1,4 @@
-import { createServerFileRoute } from '@tanstack/start/server';
+import { createServerFileRoute } from '@tanstack/react-start/server';
 import { getAdminSession, unauthorizedResponse } from '../../lib/auth-server';
 import { db } from '../../lib/db';
 import { settings as settingsTable } from '../../lib/schema';
