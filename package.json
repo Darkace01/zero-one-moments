@@ -25,7 +25,7 @@
     "@use-gesture/react": "^10.0.0",
     "better-auth": "^1.0.0",
     "better-sqlite3": "^12.0.0",
-    "drizzle-orm": "^0.45.0",
+    "drizzle-orm": "^0.45.2",
     "embla-carousel-react": "^8.0.0",
     "framer-motion": "^12.0.0",
     "googleapis": "^144.0.0",
