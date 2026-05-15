@@ -23,7 +23,7 @@
     "@tanstack/react-router-devtools": "1.120.20",
     "@tanstack/react-start": "1.120.20",
     "@use-gesture/react": "^10.0.0",
-    "better-auth": "^1.0.0",
+    "better-auth": "^1.6.2",
     "better-sqlite3": "^12.0.0",
     "drizzle-orm": "^0.45.0",
     "embla-carousel-react": "^8.0.0",
